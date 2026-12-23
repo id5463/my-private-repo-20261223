@@ -1,0 +1,36 @@
+name: Formal Verification CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  z3-verify:
+    name: Python + Z3 Verification
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install z3-solver
+        run: pip install --no-cache-dir z3-solver
+      - name: Run Z3 verification script
+        run: python verify_marr.py
+
+  lean-verify:
+    name: Lean 4 Proof Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:stable
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Verify Lean 4 version
+        run: lean --version
+      - name: Type-check MarrLanguageProof.lean
+        run: lean MarrLanguageProof.lean
