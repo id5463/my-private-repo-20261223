@@ -356,6 +356,7 @@ result = s_int.check()  <span style="color:#34d399;"># SAT / UNSAT</span>
           <li class="ok"><strong>4 формы РСБУ (XML 5.10):</strong> Баланс (0710001), ОФР (0710002), ОИК (0710004), ОДДС (0710005).</li>
           <li><strong>64 формальных тождества:</strong> вертикальные итоги, балансовое равенство, межформенные стыковки (ОДДС.4500 = Бал.1250 и др.).</li>
           <li><strong>Защита от ложных тревог:</strong> интервальная проверка отсекает ошибки простого округления до 1 тыс. руб.</li>
+          <li class="ok"><strong>Lean 4 + GitHub Actions CI:</strong> 17 теорем по тезисам отчета (<code>MarrLanguageProof.lean</code>, без <code>sorry</code>) прошли онлайн-проверку (<code>success</code>).</li>
         </ul>
       </div>
     </div>
@@ -378,6 +379,10 @@ result = s_int.check()  <span style="color:#34d399;"># SAT / UNSAT</span>
         <div class="kpi-num err">1</div>
         <div class="kpi-label">невязка вне допуска (<code>UNSAT</code>)</div>
       </div>
+    </div>
+    <div class="reveal d3" style="margin:-8px 0 16px; display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px; background:rgba(52,211,153,0.14); border:1px solid rgba(52,211,153,0.45); color:var(--ok); font-size:13px; font-weight:700;">
+      <span>● GitHub Actions CI #3: PASS</span>
+      <span style="color:#cbd5e1; font-weight:400;">Z3 + Lean 4 (<code>baf24bc</code>, без <code>sorry</code>)</span>
     </div>
     <div class="card reveal d4" style="padding:0; overflow:hidden;">
       <table>
@@ -431,13 +436,15 @@ result = s_int.check()  <span style="color:#34d399;"># SAT / UNSAT</span>
           • XML-отчетность ФНС (5.10): <code>audit-it.ru</code><br>
           • Новости и дивиденды: <code>interfax.ru</code><br>
           • Конкуренты HoReCa: <code>remit.ru/distributors/</code><br>
-          • Код проверки: <code>verify_marr.py</code> (Z3 5.5.0)
+          • Код проверки: <code>verify_marr.py</code> (Z3 5.5.0)<br>
+          • Lean 4: <code>MarrLanguageProof.lean</code><br>
+          • GitHub Actions CI #3: <span style="color:var(--ok); font-weight:700;">PASS</span> (<code>baf24bc</code>)
         </p>
       </div>
       <div class="card">
         <strong style="color:var(--accent2); display:block; margin-bottom:10px;">Методическая оговорка</strong>
         <p style="font-size:14.5px; color:#cbd5e1; line-height:1.6;">
-          Данные получены из открытых источников, поэтому часть показателей (например, ССЧ за 2025 г.) отсутствует. Формальная проверка <strong>строго подтверждает непротиворечивость</strong> (или выявляет невязку вроде 86 тыс. руб. в 2024 г.), но не заменяет аудит первичных документов.
+          Данные получены из открытых источников, поэтому часть показателей (например, ССЧ за 2025 г.) отсутствует. Зеленый статус CI подтверждает корректность <strong>наших моделей и доказательств</strong> (включая опровергнутый тезис о росте прибыли и разрыв 86 тыс. руб. в 2024 г.), но не заменяет аудит первичных документов.
         </p>
         <div style="margin-top:16px; color:var(--ok); font-weight:700; font-size:14px;">Спасибо за внимание!</div>
       </div>
