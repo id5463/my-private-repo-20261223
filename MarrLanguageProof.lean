@@ -272,52 +272,51 @@ def canComputeLaborProductivity (p : CompanyProfile) : Prop :=
     and the total equity stake of disclosed owners sums to 100%.» -/
 theorem ownership_claim_holds :
     majorityControl marrProfile.kaskadPct ∧ totalOwnershipValid marrProfile := by
-  unfold majorityControl totalOwnershipValid marrProfile
-  omega
+  decide
 
 /-- Claim: «The balance sheets for 2023, 2024, and 2025 strictly satisfy
     Assets = Non-Current + Current = Equity + LT Liab + ST Liab = Liabilities.» -/
 theorem balances_2023_to_2025_valid :
     balanceIdentity bs2023 ∧ balanceIdentity bs2024 ∧ balanceIdentity bs2025 := by
-  unfold balanceIdentity bs2023 bs2024 bs2025
-  omega
+  dsimp [balanceIdentity, bs2023, bs2024, bs2025]
+  decide
 
 /-- Claim: «Core income statement subtotals (gross profit, operating profit,
     EBT, net profit) reconcile exactly in both 2024 and 2025.» -/
 theorem pnl_main_chains_valid :
     pnlMainChain pnl2024 ∧ pnlMainChain pnl2025 := by
-  unfold pnlMainChain pnl2024 pnl2025
-  omega
+  dsimp [pnlMainChain, pnl2024, pnl2025]
+  decide
 
 /-- Claim: «In 2025, both revenue and operating profit increased year-over-year.» -/
 theorem revenue_and_op_profit_grew_2025 :
     revenueGrows pnl2024 pnl2025 ∧ opProfitGrows pnl2024 pnl2025 := by
-  unfold revenueGrows opProfitGrows pnl2024 pnl2025
-  omega
+  dsimp [revenueGrows, opProfitGrows, pnl2024, pnl2025]
+  decide
 
 /-- Claim: «Shareholders' equity grew monotonically from 2023 through 2025.» -/
 theorem equity_grew_monotonically :
     bs2023.equity1300 < bs2024.equity1300 ∧ bs2024.equity1300 < bs2025.equity1300 := by
-  unfold bs2023 bs2024 bs2025
-  omega
+  dsimp [bs2023, bs2024, bs2025]
+  decide
 
 /-- Claim: «Short-term liquidity (current ratio) improved in 2025 vs. 2024.» -/
 theorem current_ratio_improved_2025 :
     currentRatioStrictlyHigher bs2024 bs2025 := by
-  unfold currentRatioStrictlyHigher bs2024 bs2025
-  omega
+  dsimp [currentRatioStrictlyHigher, bs2024, bs2025]
+  decide
 
 /-- Claim: «Financial autonomy (equity / total assets) improved in 2025 vs. 2024.» -/
 theorem autonomy_improved_2025 :
     autonomyRatioStrictlyHigher bs2024 bs2025 := by
-  unfold autonomyRatioStrictlyHigher bs2024 bs2025
-  omega
+  dsimp [autonomyRatioStrictlyHigher, bs2024, bs2025]
+  decide
 
 /-- Claim: «Retained earnings roll-forward reconciles exactly in 2024 and 2025.» -/
 theorem equity_rollforward_valid :
     equityRollforward eq2024 ∧ equityRollforward eq2025 := by
-  unfold equityRollforward eq2024 eq2025
-  omega
+  dsimp [equityRollforward, eq2024, eq2025]
+  decide
 
 /-- Claim: «Annual dividend payouts stayed stable at 400 млн руб. (400 000 тыс. руб.)
     and were strictly covered by net profit in both 2024 and 2025.» -/
@@ -326,22 +325,22 @@ theorem dividends_stable_and_covered :
     eq2025.dividends = -400000 ∧
     dividendsCoveredByNetProfit eq2024 ∧
     dividendsCoveredByNetProfit eq2025 := by
-  unfold dividendsCoveredByNetProfit eq2024 eq2025
-  omega
+  dsimp [dividendsCoveredByNetProfit, eq2024, eq2025]
+  decide
 
 /-- Claim: «Cash flow statements reconcile internally and tie out to Balance Sheet
     line 1250 (Cash) in both 2024 and 2025.» -/
 theorem cashflow_reconciles_2024_2025 :
     cashFlowReconcilesToBalance cf2024 bs2024 ∧
     cashFlowReconcilesToBalance cf2025 bs2025 := by
-  unfold cashFlowReconcilesToBalance cf2024 cf2025 bs2024 bs2025
-  omega
+  dsimp [cashFlowReconcilesToBalance, cf2024, cf2025, bs2024, bs2025]
+  decide
 
 /-- Claim: «In 2025, the income tax breakdown (2411 + 2412) matches line 2410 exactly.» -/
 theorem tax_2025_breakdown_exact :
     taxBreakdownMatches pnl2025 := by
-  unfold taxBreakdownMatches pnl2025
-  omega
+  dsimp [taxBreakdownMatches, pnl2025]
+  decide
 
 /-- Claim: «Net profit declined in 2025 despite higher operating profit, driven by
     sharply higher other expenses (2350) and higher income tax expense (2410).» -/
@@ -350,8 +349,8 @@ theorem profit_divergence_2025 :
     (-pnl2025.otherExp2350) > (-pnl2024.otherExp2350) ∧
     (-pnl2025.taxTotal2410) > (-pnl2024.taxTotal2410) ∧
     pnl2025.net2400 < pnl2024.net2400 := by
-  unfold pnl2024 pnl2025
-  omega
+  dsimp [pnl2024, pnl2025]
+  decide
 
 -- ============================================================================
 -- 4B. Refuted Claims & Concrete Counterexamples
@@ -361,22 +360,22 @@ theorem profit_divergence_2025 :
     This claim is FALSE. -/
 theorem tax_2024_claim_refuted :
     ¬ taxBreakdownMatches pnl2024 := by
-  unfold taxBreakdownMatches pnl2024
-  omega
+  dsimp [taxBreakdownMatches, pnl2024]
+  decide
 
 /-- Exact magnitude of the 2024 tax disclosure gap: 86 тыс. руб. -/
 theorem tax_2024_exact_gap :
     (pnl2024.taxCurr2411 + pnl2024.taxDef2412) - pnl2024.taxTotal2410 = 86 := by
-  unfold pnl2024
-  omega
+  dsimp [pnl2024]
+  decide
 
 /-- Refutation of rounding excuse: even if every line item carries ±0.5 тыс. руб.
     rounding uncertainty (max combined error 1.5 тыс. руб.), the 86 тыс. руб. gap
     cannot be explained by rounding. -/
 theorem tax_2024_not_rounding_artifact :
     ¬ taxWithinHalfUnitRounding pnl2024 := by
-  unfold taxWithinHalfUnitRounding pnl2024
-  omega
+  dsimp [taxWithinHalfUnitRounding, pnl2024]
+  decide
 
 /-- Refutation of naive generalization:
     «Whenever revenue grows year-over-year, net profit also grows.»
@@ -385,8 +384,8 @@ theorem revenue_growth_does_not_imply_profit_growth :
     ¬ (∀ prev curr : IncomeStatement,
         revenueGrows prev curr → netProfitGrows prev curr) := by
   intro h
-  have hBad := h pnl2024 pnl2025 (by unfold revenueGrows pnl2024 pnl2025; omega)
-  unfold netProfitGrows pnl2024 pnl2025 at hBad
+  have hBad := h pnl2024 pnl2025 (by dsimp [revenueGrows, pnl2024, pnl2025]; decide)
+  dsimp [netProfitGrows, pnl2024, pnl2025] at hBad
   omega
 
 -- ============================================================================
