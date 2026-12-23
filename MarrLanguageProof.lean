@@ -225,7 +225,7 @@ def taxBreakdownMatches (p : IncomeStatement) : Prop :=
     3 * 0.5 = 1.5 тыс. руб. (i.e. `±3` in half-thousand units). -/
 def taxWithinHalfUnitRounding (p : IncomeStatement) : Prop :=
   let diff := (p.taxCurr2411 + p.taxDef2412) - p.taxTotal2410
-  -3 ≤ 2 * diff ∧ 2 * diff ≤ 3
+  ; (-3) ≤ 2 * diff ∧ 2 * diff ≤ 3
 
 def equityRollforward (e : EquityChange) : Prop :=
   e.openRE + e.netIncome + e.dividends + e.otherAdj = e.closeRE
@@ -272,6 +272,7 @@ def canComputeLaborProductivity (p : CompanyProfile) : Prop :=
     and the total equity stake of disclosed owners sums to 100%.» -/
 theorem ownership_claim_holds :
     majorityControl marrProfile.kaskadPct ∧ totalOwnershipValid marrProfile := by
+  dsimp [majorityControl, totalOwnershipValid, marrProfile]
   decide
 
 /-- Claim: «The balance sheets for 2023, 2024, and 2025 strictly satisfy
@@ -340,7 +341,6 @@ theorem cashflow_reconciles_2024_2025 :
 theorem tax_2025_breakdown_exact :
     taxBreakdownMatches pnl2025 := by
   dsimp [taxBreakdownMatches, pnl2025]
-  decide
 
 /-- Claim: «Net profit declined in 2025 despite higher operating profit, driven by
     sharply higher other expenses (2350) and higher income tax expense (2410).» -/
@@ -367,7 +367,6 @@ theorem tax_2024_claim_refuted :
 theorem tax_2024_exact_gap :
     (pnl2024.taxCurr2411 + pnl2024.taxDef2412) - pnl2024.taxTotal2410 = 86 := by
   dsimp [pnl2024]
-  decide
 
 /-- Refutation of rounding excuse: even if every line item carries ±0.5 тыс. руб.
     rounding uncertainty (max combined error 1.5 тыс. руб.), the 86 тыс. руб. gap
